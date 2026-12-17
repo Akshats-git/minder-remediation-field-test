@@ -1,0 +1,9 @@
+Profile valid according to the JSON schema!
+[
+  {
+    "path": ".gitignore",
+    "content": "# Ignore common configuration files that contain secrets alongside other data.\n# Comment these if you use them without storing secrets in them.\n.env\n.secrets\n\n# Ignore files that are often used to store secrets\n*.pem\n*.key\n.ssh/\n",
+    "mode": "100644"
+  }
+]Message: Error on execute
+Details: error evaluating rule type: evaluation failure: denied

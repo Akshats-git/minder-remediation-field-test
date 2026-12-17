@@ -1,0 +1,10 @@
+version: v1
+type: profile
+name: field-test-osps-qa-05-02
+context:
+  provider: github
+remediate: on
+alert: "off"
+repository:
+  - type: osps-qa-05-02
+    def: {}

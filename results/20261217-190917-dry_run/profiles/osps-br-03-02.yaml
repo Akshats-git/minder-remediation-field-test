@@ -1,0 +1,10 @@
+version: v1
+type: profile
+name: field-test-osps-br-03-02
+context:
+  provider: github
+remediate: dry_run
+alert: "off"
+repository:
+  - type: osps-br-03-02
+    def: {}

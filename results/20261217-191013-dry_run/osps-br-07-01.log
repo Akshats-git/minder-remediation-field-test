@@ -1,0 +1,10 @@
+Profile valid according to the JSON schema!
+{"level":"warn","caller":"~/minder/internal/providers/selectors/selector_entity.go:134","Timestamp":1797514819888702727,"message":"No querier, will not fill provider information"}
+[
+  {
+    "path": ".gitignore",
+    "content": "# Ignore common configuration files that contain secrets alongside other data.\n# Comment these if you use them without storing secrets in them.\n.env\n.secrets\n\n# Ignore files that are often used to store secrets\n*.pem\n*.key\n.ssh/\n",
+    "mode": "100644"
+  }
+]Message: Error on execute
+Details: error evaluating rule type: evaluation failure: denied

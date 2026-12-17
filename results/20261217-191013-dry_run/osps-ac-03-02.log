@@ -1,0 +1,11 @@
+Profile valid according to the JSON schema!
+{"level":"warn","caller":"~/minder/internal/providers/selectors/selector_entity.go:134","Timestamp":1797514815604647399,"message":"No querier, will not fill provider information"}
+{"level":"info","caller":"~/minder/pkg/engine/v1/rtengine/engine.go:216","Timestamp":1797514815604661185,"message":"entity evaluation - ingest started"}
+{"level":"debug","caller":"~/minder/internal/engine/ingester/rest/rest.go:261","Timestamp":1797514816130341000,"message":"falling back to body [{\"http_status\": 404, \"message\": \"Not Protected\"}\n]"}
+{"level":"info","caller":"~/minder/pkg/engine/v1/rtengine/engine.go:232","Timestamp":1797514816130384632,"message":"entity evaluation - ingest completed"}
+{"level":"info","caller":"~/minder/pkg/engine/v1/rtengine/engine.go:236","Timestamp":1797514816130394271,"message":"entity evaluation - evaluation started"}
+{"level":"info","caller":"~/minder/pkg/engine/v1/rtengine/engine.go:238","Timestamp":1797514816616016259,"message":"entity evaluation - evaluation completed"}
+{"level":"info","eval_status":"success","action":"remediate","skip_action":false,"caller":"~/minder/internal/engine/actions/actions.go:309","Timestamp":1797514816616064991,"message":"action skip decision"}
+{"level":"info","eval_status":"success","action":"alert","caller":"~/minder/internal/engine/actions/actions.go:295","Timestamp":1797514816616070371,"message":"action is off, skipping"}
+{"level":"debug","action":"remediate","cmd":"do_nothing","caller":"~/minder/internal/engine/actions/actions.go:169","Timestamp":1797514816616076102,"message":"invoking action"}
+The rule type is valid and the entity conforms to it
