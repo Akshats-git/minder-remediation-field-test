@@ -1,0 +1,3 @@
+Profile valid according to the JSON schema!
+{"level":"warn","caller":"~/minder/internal/providers/selectors/selector_entity.go:134","Timestamp":1797525831250657904,"message":"No querier, will not fill provider information"}
+The rule type is valid and the entity conforms to it

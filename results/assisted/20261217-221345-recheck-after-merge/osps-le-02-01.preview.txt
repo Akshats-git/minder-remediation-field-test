@@ -1,0 +1,4 @@
+Profile valid according to the JSON schema!
+Message: Error on execute
+Details: error evaluating rule type: evaluation failure: Evaluation failures: 
+ - License details not found

@@ -52,11 +52,23 @@ find out by re-running or looking on GitHub.
 - br-07-01 still **fails**: the fix is in an open PR, so it only counts once
   someone merges it. A local tool would need to say "fix proposed, waiting for
   merge" rather than report the same failure as before.
+- **osps-qa-01-02 also passes now, though it has no remediation.** It accepts
+  a `non_fast_forward` ruleset, which is exactly what the ac-03-01 fix
+  created. It even flipped *during* the `on` run, because ac-03-01 ran earlier
+  in the alphabetical loop. So fixing one rule can silently fix another, and
+  the order rules run in changes what a single run reports.
+
+After PR #1 was merged
+(`results/assisted/20261217-221345-recheck-after-merge/`, assisted run),
+br-07-01 passes too. Final tally: **15 pass, 5 fail, 1 skipped**, up from 11
+pass. The 5 still failing (do-04-01, gv-03-01, le-02-01, le-03-01, vm-02-01)
+have no remediation and need files a person has to write (support policy,
+contributing guide, license, security policy).
 
 ## 4. Applying again when the ruleset exists but is disabled
 
-`results/earlier-assisted-run/disabled-ruleset-second-apply.log` (from the
-earlier AI-assisted run, not my run)
+`results/assisted/disabled-ruleset/disabled-ruleset-second-apply.log`
+(assisted run)
 
 With the force-push ruleset set to `enforcement: disabled`, ac-03-01 failed
 again, and a second apply tried to `POST` a new ruleset with the same name.
@@ -71,7 +83,8 @@ right after creation; here it doesn't go away.
 - **br-07-01 passes by default on new public repos.** It passes if either a
   `.gitignore` exists *or* secret-scanning push protection is enabled, and
   GitHub enables push protection by default on new public repos. Push
-  protection had to be turned off for the pull-request remediation to fire.
+  protection had to be turned off for the pull-request remediation to fire;
+  it was turned back on after the test.
 - **Missing email permission gives a misleading error.** With a token that has
   `repo` but not `user:email`, the pull-request remediation fails with
   `GET https://api.github.com/user/emails: 404 Not Found`. GitHub answers a

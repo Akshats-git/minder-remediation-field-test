@@ -13,7 +13,8 @@ What I observed is in [RESULTS.md](RESULTS.md).
 
 > **AI assistance:** the harness scripts and the write-up were drafted with an AI
 > coding assistant. I ran the tests; the logs in `results/` are from my run,
-> except `results/earlier-assisted-run/` (see RESULTS.md, section 4).
+> except `results/assisted/`, which the assistant ran (the re-check after
+> merging PR #1, and the disabled-ruleset test).
 
 ## What's here
 

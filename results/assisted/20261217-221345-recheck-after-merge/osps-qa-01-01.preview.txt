@@ -1,0 +1,2 @@
+Profile valid according to the JSON schema!
+The rule type is valid and the entity conforms to it
