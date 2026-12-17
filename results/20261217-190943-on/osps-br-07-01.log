@@ -1,4 +1,0 @@
-Profile valid according to the JSON schema!
-{"level":"warn","caller":"~/minder/internal/providers/selectors/selector_entity.go:134","Timestamp":1797514791070926074,"message":"No querier, will not fill provider information"}
-Remediation failed with fatal error: cannot get primary email: cannot get email: GET https://api.github.com/user/emails: 404 Not Found []Message: Error on execute
-Details: error evaluating rule type: evaluation failure: denied

@@ -1,3 +1,0 @@
-Profile valid according to the JSON schema!
-Remediation failed with fatal error: cannot get primary email: cannot get email: GET https://api.github.com/user/emails: 404 Not Found []Message: Error on execute
-Details: error evaluating rule type: evaluation failure: denied

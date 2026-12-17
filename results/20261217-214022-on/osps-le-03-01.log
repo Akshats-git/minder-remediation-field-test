@@ -1,0 +1,10 @@
+Profile valid according to the JSON schema!
+{"level":"warn","caller":"~/minder/internal/providers/selectors/selector_entity.go:134","Timestamp":1797523842699950148,"message":"No querier, will not fill provider information"}
+{"level":"info","caller":"~/minder/pkg/engine/v1/rtengine/engine.go:216","Timestamp":1797523842699969795,"message":"entity evaluation - ingest started"}
+{"level":"info","caller":"~/minder/pkg/engine/v1/rtengine/engine.go:232","Timestamp":1797523843460702254,"message":"entity evaluation - ingest completed"}
+{"level":"info","caller":"~/minder/pkg/engine/v1/rtengine/engine.go:236","Timestamp":1797523843460727993,"message":"entity evaluation - evaluation started"}
+{"level":"info","caller":"~/minder/pkg/engine/v1/rtengine/engine.go:238","Timestamp":1797523843462399529,"message":"entity evaluation - evaluation completed"}
+{"level":"info","eval_status":"failure","action":"remediate","caller":"~/minder/internal/engine/actions/actions.go:295","Timestamp":1797523843462435968,"message":"action is off, skipping"}
+{"level":"info","eval_status":"failure","action":"alert","caller":"~/minder/internal/engine/actions/actions.go:295","Timestamp":1797523843462441679,"message":"action is off, skipping"}
+Message: Error on execute
+Details: error evaluating rule type: evaluation failure: denied

@@ -11,10 +11,9 @@ Remediation" project. The test target is
 [remediation-playground](https://github.com/Akshats-git/remediation-playground).
 What I observed is in [RESULTS.md](RESULTS.md).
 
-> **AI assistance:** the harness (`run-all.sh`, `tools/rego2yaml`) was written,
-> and the runs on 2026-12-17 were executed, with an AI coding assistant
-> (Claude Code) to meet an application deadline. The raw logs in `results/` are
-> unedited apart from replacing local paths. I'm re-running every step myself.
+> **AI assistance:** the harness scripts and the write-up were drafted with an AI
+> coding assistant. I ran the tests; the logs in `results/` are from my run,
+> except `results/earlier-assisted-run/` (see RESULTS.md, section 4).
 
 ## What's here
 

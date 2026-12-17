@@ -5,10 +5,12 @@ Run on 2026-12-17 against
 with `mindev` built from minder `482ef3c4` and rules from
 minder-rules-and-profiles `d850220`. 21 repository rules; the two release
 rules (osps-le-02-02, osps-le-03-02) need a release entity and were not run.
+Before the run, the playground had no rulesets, no `.gitignore`, and
+secret-scanning push protection turned off (see section 5).
 
 ## 1. Dry run before any change
 
-`results/20261217-190917-dry_run/summary.txt`
+`results/20261217-213957-dry_run/summary.txt`
 
 | Result | Rules |
 | --- | --- |
@@ -20,43 +22,47 @@ rules (osps-le-02-02, osps-le-03-02) need a release entity and were not run.
 Only 3 of 21 repository rules can remediate. The previews were:
 
 - **ac-03-01 / ac-03-02:** a full `curl -X POST .../rulesets` with the JSON
-  body, with the token shown as `$TOKEN`. Only visible at `--log-level debug`.
+  body, with the token shown as `$TOKEN`. Only visible at `--log-level debug`
+  (mindersec/minder#7276).
 - **br-07-01:** a JSON list of files to commit (`.gitignore`, mode `100644`).
-  Only visible at `warn`; at debug the same run panics after printing the PR
-  title (#7271, recovered by the engine).
+  Only visible at `warn`; at info/debug the pull-request dry run panics
+  (mindersec/minder#7271).
 
 ## 2. Apply (`remediate: on`)
 
-`results/20261217-190943-on/`
+`results/20261217-214022-on/`
 
-- **ac-03-01 and ac-03-02:** two rulesets were created on the repo, matching
-  the preview exactly.
-- **br-07-01:** failed with
-  `cannot get primary email: ... GET https://api.github.com/user/emails: 404 Not Found`.
-  The token used (`gh auth token`) has `repo` but not `user:email`; GitHub
-  answers a missing scope here with 404, so the error reads like a missing
-  endpoint rather than a permission problem. Not yet re-run with a
-  fine-grained PAT that has Email addresses (read).
-- After a successful apply, the command output still ends with
-  `Message: Error on execute / Details: ... evaluation failure: denied`.
-  That reflects the evaluation *before* remediation; nothing above debug level
-  says the remediation succeeded. You only find out by re-running.
+| Rule | Preview | What happened | Match |
+| --- | --- | --- | --- |
+| ac-03-01 | POST ruleset "Prevent force push to default branch" | ruleset created, active | yes |
+| ac-03-02 | POST ruleset "Prevent deletion of default branch" | ruleset created, active | yes |
+| br-07-01 | commit `.gitignore` (9 lines, mode 100644) | [PR #1](https://github.com/Akshats-git/remediation-playground/pull/1) opened with exactly that file, committed as the token owner | yes |
+
+In all three cases the command output still ended with
+`Message: Error on execute / Details: ... evaluation failure: denied`. That is
+the evaluation *before* remediation; nothing above debug level says the
+remediation succeeded or what it created (no ruleset ID, no PR URL). You only
+find out by re-running or looking on GitHub.
 
 ## 3. Re-check
 
-`results/20261217-191013-dry_run/`: ac-03-01 and ac-03-02 now **pass**;
-br-07-01 still fails.
+`results/20261217-214050-dry_run/`
+
+- ac-03-01 and ac-03-02 now **pass**.
+- br-07-01 still **fails**: the fix is in an open PR, so it only counts once
+  someone merges it. A local tool would need to say "fix proposed, waiting for
+  merge" rather than report the same failure as before.
 
 ## 4. Applying again when the ruleset exists but is disabled
 
-`results/idempotence/second-apply.log`
+`results/earlier-assisted-run/disabled-ruleset-second-apply.log` (from the
+earlier AI-assisted run, not my run)
 
-I set the force-push ruleset to `enforcement: disabled`, so ac-03-01 failed
-again, and applied a second time. The remediation is a plain `POST`, so it
-tried to create a new ruleset with the same name and GitHub refused:
-`422 Validation Failed: Name must be unique`. The existing ruleset stayed
-disabled. So this remediation can create a missing ruleset but cannot repair
-one that exists in the wrong state, and the rule stays failing.
+With the force-push ruleset set to `enforcement: disabled`, ac-03-01 failed
+again, and a second apply tried to `POST` a new ruleset with the same name.
+GitHub refused: `422 Validation Failed: Name must be unique`, and the existing
+ruleset stayed disabled. So this remediation can create a missing ruleset but
+cannot repair one in the wrong state, and the rule stays failing.
 minder-rules-and-profiles#471 describes the same 422 for a one-cycle delay
 right after creation; here it doesn't go away.
 
@@ -64,21 +70,16 @@ right after creation; here it doesn't go away.
 
 - **br-07-01 passes by default on new public repos.** It passes if either a
   `.gitignore` exists *or* secret-scanning push protection is enabled, and
-  GitHub enables push protection by default on new public repos. I had to turn
-  push protection off to make the pull-request remediation fire at all.
-- Right after turning push protection off, one dry run still reported br-07-01
-  as passing; the next run failed as expected (GitHub API delay, same family as
-  rules#471).
+  GitHub enables push protection by default on new public repos. Push
+  protection had to be turned off for the pull-request remediation to fire.
+- **Missing email permission gives a misleading error.** With a token that has
+  `repo` but not `user:email`, the pull-request remediation fails with
+  `GET https://api.github.com/user/emails: 404 Not Found`. GitHub answers a
+  missing scope here with 404, so it reads like a missing endpoint. Adding the
+  scope (`gh auth refresh -s user:email`) fixed it.
 - `mindev ruletype test` can't read the `.rego` rule types directly
   (mindersec/minder#7526); `tools/rego2yaml` works around it.
 
-## Still to do
-
-- [ ] Re-run br-07-01 with a fine-grained PAT that has Email addresses (read),
-      and compare the PR against the dry-run file list.
-- [ ] Re-enable push protection on the playground afterwards.
-- [ ] Re-run everything myself from a clean clone.
-
 ## My takeaways for local remediation
 
-<!-- To be written by me after re-running it myself. -->
+<!-- To be written by me. -->

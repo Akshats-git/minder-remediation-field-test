@@ -1,0 +1,4 @@
+Profile valid according to the JSON schema!
+{"level":"warn","caller":"~/minder/internal/providers/selectors/selector_entity.go:134","Timestamp":1797523830970594116,"message":"No querier, will not fill provider information"}
+Message: Error on execute
+Details: error evaluating rule type: evaluation failure: denied
