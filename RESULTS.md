@@ -93,6 +93,33 @@ right after creation; here it doesn't go away.
 - `mindev ruletype test` can't read the `.rego` rule types directly
   (mindersec/minder#7526); `tools/rego2yaml` works around it.
 
-## My takeaways for local remediation
+## Takeaways for local remediation
 
-<!-- To be written by me. -->
+> *Draft written by the AI assistant from the results above; I'm rewriting
+> this section in my own words.*
+
+- **A preview is only useful if it's easy to see.** The previews were
+  accurate (all three matched what was applied), but each kind only shows up
+  at a different log level, and one kind panics at the default. A local tool
+  should print one structured plan for every remediation type by default.
+- **After applying, report the result, not the old evaluation.** Every apply
+  ended with "evaluation failure: denied". A local run should say what it
+  changed (ruleset ID, PR URL) and re-evaluate, or at least say "re-run to
+  confirm".
+- **Remediations need to handle "exists but wrong", not just "missing".**
+  The ruleset fix is create-only, so a disabled ruleset can never be repaired
+  and every retry fails with 422. Updating in place (find by name, then
+  PATCH) would make reruns safe, which matters more locally where people
+  rerun often.
+- **Rules aren't independent.** Fixing ac-03-01 also satisfied qa-01-02, and
+  run order changed what one run reported. A local plan could show which other
+  rules a fix is expected to affect, and evaluate everything before applying
+  anything.
+- **"Fixed" and "fix proposed" are different states.** A pull-request
+  remediation only counts once someone merges it; until then the rule should
+  show as pending, not failing.
+
+Questions I'd like to explore with the mentors: should local remediation
+reuse the server's action engine or have its own plan/apply step, and how
+should it ask for and check token permissions up front (the `user:email`
+404 case)?
